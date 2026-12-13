@@ -30,4 +30,4 @@ The dashboard is role-based. The UI gates on **permissions**, never on role name
   - Navigation: give each item in `src/components/layout/dashboard-nav.ts` a `permission`; the sidebar hides items the role can't use.
 - New feature checklist: add its permissions to the catalog, grant them in `ROLE_PERMISSIONS`, gate the nav item, the page and any sensitive controls, and add a label under `dashboard.roles` if you add a role (all locales).
 - The session comes from the access-token cookie (`getSession()` on the server, `useSession()` in client components). The token is decoded, not verified, so this is **UX only**. The API must enforce the same permissions.
-- Local dev without a backend: set `DEV_MOCK_ROLE=admin|moderator|staff` in `.env.local` (ignored in production).
+- Design phase: `AUTH_ENFORCED` in `src/lib/constants.ts` is `false`, so the dashboard is open and signed-out visitors get a preview user. Pick its role with `DEV_MOCK_ROLE=admin|moderator|staff` in `.env.local` (default `admin`). Set `AUTH_ENFORCED = true` once the backend exists to require login.
