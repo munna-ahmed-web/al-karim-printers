@@ -1,6 +1,6 @@
-# project-architecture
+# Al Karim Printers
 
-A production-oriented Next.js starter: App Router, i18n, typed data layer and strict linting.
+Business management software for Al Karim Printers, built on Next.js (App Router) with i18n, a typed data layer and strict linting.
 
 ## Stack
 
