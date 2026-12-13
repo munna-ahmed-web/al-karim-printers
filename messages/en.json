@@ -1,8 +1,179 @@
 {
   "nav": {
-    "home": "Home"
+    "home": "Home",
+    "main": "Main navigation",
+    "menu": "Open menu",
+    "services": "Services",
+    "process": "How it works",
+    "about": "About",
+    "contact": "Contact",
+    "signIn": "Sign in",
+    "dashboard": "Dashboard",
+    "getQuote": "Get a quote"
   },
   "common": {
-    "loading": "Loading..."
+    "loading": "Loading...",
+    "switchLanguage": "Switch language"
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in",
+      "description": "Enter your email and password to access your account.",
+      "email": "Email",
+      "emailPlaceholder": "name@example.com",
+      "password": "Password",
+      "submit": "Sign in",
+      "submitting": "Signing in..."
+    },
+    "validation": {
+      "emailRequired": "Email is required",
+      "emailInvalid": "Enter a valid email address",
+      "passwordRequired": "Password is required"
+    },
+    "errors": {
+      "invalidCredentials": "Incorrect email or password.",
+      "networkError": "Cannot reach the server. Check your connection and try again.",
+      "rateLimited": "Too many attempts. Please wait a moment and try again.",
+      "genericError": "Something went wrong. Please try again."
+    }
+  },
+  "footer": {
+    "tagline": "Quality printing for businesses and brands.",
+    "links": "Footer navigation",
+    "copyright": "© {year} {name}. All rights reserved."
+  },
+  "landing": {
+    "hero": {
+      "eyebrow": "Commercial printing",
+      "title": "Print that reflects the quality of your work.",
+      "subtitle": "From business cards to packaging, we turn your files into sharp, consistent, on-time print.",
+      "primaryCta": "Request a quote",
+      "secondaryCta": "Our services"
+    },
+    "services": {
+      "title": "What we print",
+      "subtitle": "A focused range of print services, done properly.",
+      "items": {
+        "offset": {
+          "title": "Offset printing",
+          "description": "High-volume runs with consistent colour and crisp detail."
+        },
+        "digital": {
+          "title": "Digital printing",
+          "description": "Short runs and fast turnaround, with variable data when you need it."
+        },
+        "largeFormat": {
+          "title": "Large format",
+          "description": "Banners, posters and signage in sizes that get noticed."
+        },
+        "packaging": {
+          "title": "Packaging",
+          "description": "Boxes, labels and sleeves made to fit your product."
+        },
+        "stationery": {
+          "title": "Business stationery",
+          "description": "Cards, letterheads and envelopes that represent your brand."
+        },
+        "binding": {
+          "title": "Binding & finishing",
+          "description": "Lamination, folding, stitching and trimming for a finished result."
+        }
+      }
+    },
+    "process": {
+      "title": "How it works",
+      "subtitle": "A simple process from artwork to delivery.",
+      "steps": {
+        "upload": {
+          "title": "Send your files",
+          "description": "Share your artwork and tell us the size, quantity and paper."
+        },
+        "proof": {
+          "title": "Approve the proof",
+          "description": "Review a proof and sign off before anything goes to press."
+        },
+        "print": {
+          "title": "We print",
+          "description": "Your job is printed and checked against the approved proof."
+        },
+        "deliver": {
+          "title": "Delivery",
+          "description": "Collect your order or have it delivered to you."
+        }
+      }
+    },
+    "why": {
+      "title": "Why work with us",
+      "points": {
+        "quality": {
+          "title": "Consistent quality",
+          "description": "Colour and registration are checked on every run."
+        },
+        "pricing": {
+          "title": "Clear pricing",
+          "description": "A straightforward quote before we start, with no surprises."
+        },
+        "turnaround": {
+          "title": "Dependable turnaround",
+          "description": "Realistic deadlines that we stick to."
+        }
+      }
+    },
+    "cta": {
+      "title": "Ready to start your next print job?",
+      "subtitle": "Tell us what you need and we will send you a quote.",
+      "button": "Request a quote"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "groups": {
+        "overview": "Overview",
+        "account": "Account"
+      },
+      "items": {
+        "dashboard": "Dashboard",
+        "settings": "Settings"
+      }
+    },
+    "header": {
+      "toggleSidebar": "Toggle sidebar"
+    },
+    "user": {
+      "account": "Account",
+      "settings": "Settings",
+      "signOut": "Sign out"
+    },
+    "overview": {
+      "title": "Dashboard",
+      "description": "A quick look at your print business.",
+      "stats": {
+        "openOrders": "Open orders",
+        "pendingQuotes": "Pending quotes",
+        "dueToday": "Due today",
+        "revenue": "Revenue this month"
+      },
+      "recent": {
+        "title": "Recent orders",
+        "emptyTitle": "No orders yet",
+        "emptyDescription": "Orders will appear here once they are created."
+      }
+    },
+    "settings": {
+      "title": "Settings",
+      "description": "Manage your account and preferences.",
+      "emptyTitle": "Nothing to configure yet",
+      "emptyDescription": "Account and business settings will be available here."
+    },
+    "roles": {
+      "admin": "Administrator",
+      "moderator": "Moderator",
+      "staff": "Staff"
+    },
+    "forbidden": {
+      "title": "You don't have access to this page",
+      "description": "Your role doesn't include this permission. Contact an administrator if you need it.",
+      "back": "Back to dashboard"
+    }
   }
 }

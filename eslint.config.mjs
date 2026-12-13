@@ -84,6 +84,9 @@ const eslintConfig = defineConfig([
     "*.config.js",
     "*.config.ts",
     "*.config.mjs",
+    // shadcn-generated; managed via `shadcn add`
+    "src/components/ui/**",
+    "src/hooks/use-mobile.ts",
     "**/*.generated.ts",
     "components/ui/**",
   ]),

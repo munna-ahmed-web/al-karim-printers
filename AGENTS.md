@@ -17,3 +17,17 @@ Theming is token-based (see `app/globals.css`). shadcn components read those tok
 6. Icons come from `lucide-react`. Merge classes with `cn()` from `@/lib/utils`.
 
 Before finishing a feature, `pnpm lint`, `pnpm typecheck` and `pnpm build` must pass.
+
+# Roles and permissions (RBAC)
+
+The dashboard is role-based. The UI gates on **permissions**, never on role names.
+
+- Roles live in `src/lib/rbac/roles.ts`, the permission catalog in `src/lib/rbac/permissions.ts`, and the role-to-permissions map (`ROLE_PERMISSIONS`) in `src/lib/rbac/policy.ts`. That map is the single source of truth.
+- **Never write `user.role === "admin"`** (or similar) in components. Check a permission instead.
+- Gating tools:
+  - Parts of a page: `<Can permission={PERMISSIONS.X}>` (`@/features/rbac/components/Can`), or `useCan()` in client logic.
+  - Whole pages: wrap the page in `<PermissionGuard permission={PERMISSIONS.X}>` (Server Component).
+  - Navigation: give each item in `src/components/layout/dashboard-nav.ts` a `permission`; the sidebar hides items the role can't use.
+- New feature checklist: add its permissions to the catalog, grant them in `ROLE_PERMISSIONS`, gate the nav item, the page and any sensitive controls, and add a label under `dashboard.roles` if you add a role (all locales).
+- The session comes from the access-token cookie (`getSession()` on the server, `useSession()` in client components). The token is decoded, not verified, so this is **UX only**. The API must enforce the same permissions.
+- Local dev without a backend: set `DEV_MOCK_ROLE=admin|moderator|staff` in `.env.local` (ignored in production).

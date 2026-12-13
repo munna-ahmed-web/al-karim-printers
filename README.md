@@ -8,7 +8,7 @@ Business management software for Al Karim Printers, built on Next.js (App Router
 - Tailwind CSS 4, shadcn/ui, Radix, lucide-react
 - TanStack Query + axios (auth/error interceptors), Zustand, nuqs
 - react-hook-form + zod
-- next-intl (en, bn, fr)
+- next-intl (en, bn)
 - Husky + lint-staged, Prettier, ESLint 9
 
 ## Getting started

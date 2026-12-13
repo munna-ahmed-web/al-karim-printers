@@ -3,6 +3,7 @@ import type { AxiosInstance, InternalAxiosRequestConfig, AxiosHeaders } from "ax
 import { deleteCookie, getCookie, setCookie } from "cookies-next/client";
 
 import { API_ROOT_URL } from "config";
+import { ACCESS_COOKIE, REFRESH_COOKIE } from "@/lib/constants";
 
 // Augment Axios config type to carry a retry counter without casting
 declare module "axios" {
@@ -21,8 +22,6 @@ interface RefreshResponse {
   refresh: string;
 }
 
-const ACCESS_COOKIE = "alap_access_Token";
-const REFRESH_COOKIE = "alap_refresh_token";
 const MAX_RETRIES = 3;
 
 let isRefreshing = false;
@@ -93,7 +92,7 @@ export async function authResponseInterceptor(
   const refreshToken = getCookie(REFRESH_COOKIE);
   if (!refreshToken) {
     deleteCookie(ACCESS_COOKIE);
-    window.location.replace("/auth/sign-in");
+    window.location.replace("/en/login");
     isRefreshing = false;
     throw error;
   }
@@ -116,7 +115,7 @@ export async function authResponseInterceptor(
     processQueue(refreshError, null);
     deleteCookie(ACCESS_COOKIE);
     deleteCookie(REFRESH_COOKIE);
-    window.location.replace("/en/auth/sign-in");
+    window.location.replace("/en/login");
     throw refreshError;
   } finally {
     isRefreshing = false;

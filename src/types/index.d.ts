@@ -19,4 +19,4 @@ export type User = {
   name: string;
 };
 
-export type Locale = "en" | "bn" | "fr";
+export type Locale = "en" | "bn";
