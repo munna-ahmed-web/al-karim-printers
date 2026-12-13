@@ -83,6 +83,7 @@ const eslintConfig = defineConfig([
     "eslint.config.mjs",
     "*.config.js",
     "*.config.ts",
+    "*.config.mjs",
     "**/*.generated.ts",
     "components/ui/**",
   ]),
