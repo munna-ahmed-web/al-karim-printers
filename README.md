@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# project-architecture
 
-## Getting Started
+A production-oriented Next.js starter: App Router, i18n, typed data layer and strict linting.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router, `proxy.ts`), React 19, TypeScript 6
+- Tailwind CSS 4, shadcn/ui, Radix, lucide-react
+- TanStack Query + axios (auth/error interceptors), Zustand, nuqs
+- react-hook-form + zod
+- next-intl (en, bn, fr)
+- Husky + lint-staged, Prettier, ESLint 9
+
+## Getting started
+
+Requires Node >= 20.9 and pnpm >= 10.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Script           | Description                    |
+| ---------------- | ------------------------------ |
+| `pnpm dev`       | Start the dev server           |
+| `pnpm build`     | Production build               |
+| `pnpm start`     | Serve the production build     |
+| `pnpm lint`      | Run ESLint                     |
+| `pnpm typecheck` | Generate Next types, run `tsc` |
+| `pnpm format`    | Format the repo with Prettier  |
 
-## Learn More
+## Structure
 
-To learn more about Next.js, take a look at the following resources:
+- `app/[locale]/` — routes, grouped as `(auth)`, `(dashboard)`, `(marketing)`
+- `src/features/` — per-feature components, hooks, schemas, services, types
+- `src/components/` — shared `ui`, `layout`, `forms`, `feedback`
+- `src/lib/`, `src/providers/`, `src/store/`, `src/i18n/` — shared infrastructure
+- `messages/` — translation files
+- `tests/` — unit and e2e placeholders
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Notes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+ESLint is held at v9 (`eslint-plugin-import` does not yet support v10) and TypeScript at 6.x
+(typescript-eslint requires `<6.1`). Revisit when those ecosystems catch up.
