@@ -2,7 +2,7 @@
 
 import { QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
-import React from "react";
+import type React from "react";
 
 import { queryClient } from "@/lib/queryClient";
 function QueryProvider({ children }: { children: React.ReactNode }) {

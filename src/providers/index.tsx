@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 
 import NuqsProvider from "./NuqsProvider";
 import QueryProvider from "./QueryProvider";

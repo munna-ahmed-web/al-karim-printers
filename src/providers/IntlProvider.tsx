@@ -1,6 +1,6 @@
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
-import React from "react";
+import type React from "react";
 
 export default async function IntlProvider({ children }: { children: React.ReactNode }) {
   const messages = await getMessages();
